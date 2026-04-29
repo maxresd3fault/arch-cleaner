@@ -1,0 +1,7 @@
+[Unit]
+Description=arch-cleaner
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/arch-cleaner.sh

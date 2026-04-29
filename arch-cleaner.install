@@ -1,0 +1,15 @@
+post_install() {
+	echo "Enabling arch-cleaner timer..."
+	systemctl enable --now arch-cleaner.timer
+}
+
+post_upgrade() {
+	echo "Restarting arch-cleaner timer..."
+	systemctl restart arch-cleaner.timer
+}
+
+pre_remove() {
+	echo "Disabling arch-cleaner timer..."
+	systemctl disable --now arch-cleaner.timer
+	rm -f /var/lib/systemd/timers/stamp-arch-cleaner.timer
+}
